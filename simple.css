@@ -1,0 +1,57 @@
+ body {
+      font-family: Arial, sans-serif;
+      background-image:url("black hackers.jpg") ;
+      display: flex;
+      justify-content: center ;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: #000;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 260px;
+    }
+    input {
+      width: 100%;
+      height: 50px;
+      text-align: right;
+      font-size: 24px;
+      border: none;
+      background: #f4f4f9;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      padding-right: 10px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 50px;
+      font-size: 20px;
+      font-style: oblique;
+      border: 2;
+      border-radius: 10px;
+      background: #f4f4f9;
+      color: #000;
+      cursor: pointer;
+      transition: 0.5s;
+    }
+    button:hover {
+      background: #0505bd;
+    }
+    .operator {
+      background: #04ec42;
+    }
+    .operator:hover {
+      background: #2a8304;
+    }
+    .clear {
+      background: #2fd394;
+    }
+    .clear:hover {
+      background: #210074;
+    }

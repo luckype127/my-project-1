@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scientific Calculator</title>
+  <style>
+
+body {
+justify-content: center;
+align-items: center;
+background: linear-gradient(45deg,#0a0a0a,#3a4452);
+}
+    input, button {
+      width: 50px;
+      height: 50px;
+      font-size: 18px;
+      text-align: right;
+      margin: 2px;
+    border:white;    
+    
+    }
+    #display {
+      width: 220px;
+      height: 40px;
+      font-size: 20px;
+      margin-bottom: 10px;
+      
+      
+    }
+    button {
+      background:greenyellow;
+      height: 50px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      color: #000;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+      
+    .calculator {
+      background: #000;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 260px;
+      border: none;
+      
+    }
+       button:hover {
+      background: #0505bd;
+    }
+    .operator {
+      background: #04ec42;
+    }
+    .operator:hover {
+      background: #2a8304;
+    }
+    .clear {
+      background: #2fd394;
+    }
+    .clear:hover {
+      background: #210074;
+    }
+
+    
+
+
+
+
+  </style>
+</head>
+
+<body style="justify-content: center;justify-items: center;">
+  <h1 style="font-family: Bauhaus 93;color: #04ec42;">Scientific Calculator</h1>
+  <input type="text" id="display" readonly>
+  <br>
+
+  <button onclick="appendNumber('7')">7</button>
+  <button onclick="appendNumber('8')">8</button>
+  <button onclick="appendNumber('9')">9</button>
+  <button onclick="appendOperator('/')">/</button>
+  <br>
+  <button onclick="appendNumber('4')">4</button>
+  <button onclick="appendNumber('5')">5</button>
+  <button onclick="appendNumber('6')">6</button>
+  <button onclick="appendOperator('*')">*</button>
+  <br>
+  <button onclick="appendNumber('1')">1</button>
+  <button onclick="appendNumber('2')">2</button>
+  <button onclick="appendNumber('3')">3</button>
+  <button onclick="appendOperator('-')">-</button>
+  <br>
+  <button onclick="appendNumber('0')">0</button>
+  <button onclick="appendOperator('.')">.</button>
+  <button onclick="calculate()">=</button>
+  <button onclick="appendOperator('+')">+</button>
+  <br>
+
+  <button onclick="scientific('sqrt')">√</button>
+  <button onclick="scientific('sin')">sin</button>
+  <button onclick="scientific('cos')">cos</button>
+  <button onclick="scientific('tan')">tan</button>
+  <button onclick="clearDisplay()">C</button>
+  <ul>
+  <li><a href="#history" data-i18n="history" style="color: green;"> HISTORY</a></li>
+  </ul>
+<a href="homepage.html"><b><h2>← CLOSE</h2></b></a>
+  <script src="scie.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Critical Thinking Quiz | Black Hackers</title>
+  <style>
+    body { background:black; color:greenyellow; font-family:Arial; text-align:center; padding:40px; }
+    .quiz-box { background:#111; padding:20px; border-radius:10px; width:500px; margin:0 auto; box-shadow:0 0 10px green; }
+    .option { display:block; background:#222; padding:10px; margin:8px; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .option:hover { background:limegreen; }
+    button { background:green; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-size:1em; }
+    button:hover { background:limegreen; }
+    #score { color:aqua; margin-top:15px; }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 Critical Thinking Quiz</h1>
+  <div class="quiz-box">
+    <p id="question"></p>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+    <p id="result"></p>
+    <p id="score"></p>
+  </div>
+
+  <br>
+  <a href="homepage.html" style="color:lime;">⬅ Back to Quiz Menu</a>
+
+  <script>
+    const questions = [
+      {q:"If all hackers are coders and some coders are gamers, can we conclude that some hackers are gamers?", options:["A. Yes","B. No","C. Cannot be determined","D. Only if they play online"], correct:"C"},
+      {q:"You have two coins totaling 30 cents. One is not a nickel. What are they?", options:["A. 25¢ and 5¢","B. 20¢ and 10¢","C. 10¢ and 20¢","D. 25¢ and 1¢"], correct:"A"},
+      {q:"What comes next: 2, 6, 12, 20, ?", options:["A. 24","B. 30","C. 36","D. 40"], correct:"B"},
+      {q:"You are in a dark room with a lamp, a candle, and a fireplace. What do you light first?", options:["A. Lamp","B. Candle","C. Match","D. Fireplace"], correct:"C"},
+      {q:"If it takes 5 machines 5 minutes to make 5 gadgets, how long would 100 machines take to make 100 gadgets?", options:["A. 5 min","B. 10 min","C. 100 min","D. 50 min"], correct:"A"},
+      {q:"A farmer has 17 sheep. All but 9 run away. How many are left?", options:["A. 9","B. 8","C. 17","D. 0"], correct:"A"},
+      {q:"If an electric train moves north at 100km/h and wind blows east, where does the smoke go?", options:["A. North","B. East","C. None","D. West"], correct:"C"},
+      {q:"How many months have 28 days?", options:["A. 1","B. 6","C. 12","D. Depends"], correct:"C"},
+      {q:"Which weighs more — 1kg of iron or 1kg of cotton?", options:["A. Iron","B. Cotton","C. Equal","D. Depends on size"], correct:"C"},
+      {q:"What can travel around the world while staying in the corner?", options:["A. Air","B. A stamp","C. A letter","D. A plane"], correct:"B"}
+    ];
+
+    let current = 0, score = 0, selected = null;
+
+    function loadQuestion() {
+      const q = questions[current];
+      document.getElementById("question").textContent = q.q;
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      document.getElementById("result").textContent = "";
+      document.getElementById("score").textContent = `Question ${current + 1} of ${questions.length}`;
+
+      q.options.forEach(opt => {
+        const div = document.createElement("div");
+        div.textContent = opt;
+        div.classList.add("option");
+        div.onclick = () => selectOption(opt.charAt(0));
+        optionsDiv.appendChild(div);
+      });
+    }
+
+    function selectOption(letter) {
+      selected = letter;
+      document.querySelectorAll(".option").forEach(opt=>{
+        opt.style.background = opt.textContent.startsWith(letter)? "green" : "#222";
+      });
+    }
+
+    function nextQuestion() {
+      const result = document.getElementById("result");
+      if (!selected) { result.textContent = "⚠ Select an answer!"; result.style.color = "yellow"; return; }
+
+      if (selected === questions[current].correct) { score++; result.textContent = "✅ Correct!"; result.style.color = "lime"; }
+      else { result.textContent = `❌ Wrong! Answer: ${questions[current].correct}`; result.style.color = "red"; }
+
+      setTimeout(()=>{
+        current++; selected = null;
+        if (current < questions.length) loadQuestion();
+        else showFinalScore();
+      }, 1200);
+    }
+
+
+
+    function showFinalScore() {
+      document.getElementById("question").textContent = "🎉 Quiz Complete!";
+      document.getElementById("options").innerHTML = "";
+      document.querySelector("button").style.display = "none";
+      document.getElementById("score").textContent = `You got ${score}/${questions.length} correct ✅`;
+      document.getElementById("result").innerHTML = `<br><a href='quiz-math.html' style='color:lime;'>Take Mathematical Quiz ➡</a>`;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

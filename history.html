@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Score History | Black Hackers</title>
+  <style>
+    body {
+      background: black;
+      color: greenyellow;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    .history-box {
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      width: 500px;
+      margin: 0 auto;
+      box-shadow: 0 0 10px green;
+    }
+    table {
+      width: 100%;
+      color: white;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #333;
+    }
+    th {
+      color: lime;
+    }
+    button {
+      background: green;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: limegreen;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📜 Quiz Score History</h1>
+  <div class="history-box">
+    <table id="scoreTable">
+      <thead>
+        <tr><th>Quiz Name</th><th>Score</th><th>Date</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button onclick="clearHistory()">🧹 Clear History</button>
+  </div>
+
+  <br>
+  <a href="homepage.html" style="color:lime;">⬅ Back to homepage</a>
+
+  <script>
+    function loadHistory() {
+      const history = JSON.parse(localStorage.getItem("quizHistory")) || [];
+      const tbody = document.querySelector("#scoreTable tbody");
+      tbody.innerHTML = "";
+
+      if (history.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='3'>No quiz history found.</td></tr>";
+        return;
+      }
+
+      history.forEach(entry => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${entry.quiz}</td><td>${entry.score}</td><td>${entry.date}</td>`;
+        tbody.appendChild(row);
+      });
+    }
+
+    function clearHistory() {
+      if (confirm("Are you sure you want to clear all score history?")) {
+        localStorage.removeItem("quizHistory");
+        loadHistory();
+      }
+    }
+
+    loadHistory();
+  </script>
+</body>
+</html>

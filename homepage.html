@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title> BLACK HACKERS</title>
+  <style>
+    
+    #sidebar {
+      height: 100%;
+      width: 220px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #111;
+      padding-top: 20px;
+      color:#00ff00;
+      font-size: large;
+    }
+    #sidebar h2 {
+      text-align: center;
+      color: #00ff00;
+    }
+    #sidebar ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    #sidebar ul li {
+      padding: 10px;
+      text-align: center;
+    }
+    #sidebar ul li a, #sidebar select {
+      color: blue;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      font-size: 1em;
+    }
+    #sidebar ul li a:hover {
+      color: #00ff00;
+    }
+
+    
+    body {
+      margin-left: 240px;
+      background-color:black;
+      color:greenyellow;
+      font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+     font-size: large;
+    }
+
+    
+    header img {
+      max-width: 1000%;
+      height: 200px;
+      display: block;
+      margin: 0 auto;
+    }
+
+
+    .container {
+      padding: 10px 20px;
+    }
+
+.projects {
+  display:flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 10px,20px;
+}
+
+.project-card {
+  background:#222;
+  padding: 20px;
+  border-radius: 5px;
+  text-align: center;
+  box-sizing: border-box;
+  transition: transform 0.2s;
+  flex: 1 1 200px;
+ 
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+}
+
+.project-card h2 {
+  margin-bottom: 10px;
+}
+
+.project-card a {
+  display:flex;
+  margin-top: 10px; 
+  color: white;
+  text-decoration: greenyellow;
+  font-weight: bold,initial;
+  
+}
+
+.project-card a:hover {
+  text-decoration: underline;
+}
+
+
+    footer {
+      background: #222;
+      padding: 10px 20px;
+      text-align: center;
+      color:rgb(79, 128, 0);
+      margin-top: 40px;
+    }
+
+
+    #history {
+      padding: 20px;
+      background-color: #222;
+      margin: 20px;
+      border-radius: 5px;
+    }
+    #history h2 {
+      color: #00ff00;
+      margin-bottom: 10px;
+    }
+    #history-list {
+      list-style: none;
+      padding-left: 0;
+      max-height: 150px;
+      overflow-y: auto;
+      color: white;
+    }
+    #history-list li {
+      padding: 5px 0;
+      border-bottom: 1px solid #444;
+    }
+  </style>
+</head>
+
+<body onload="changeLanguage()">
+
+
+  <div id="sidebar">
+    <h2 data-i18n="menu">Menu</h2>
+    <ul>
+      <li><a href="about us.html" data-i18n="aboutUs">About Us</a></li>
+      <li><a href="contact.html" data-i18n="contact">💬Contact</a></li>
+      <li>
+        <label for="language">Language:</label><br />
+        <select id="language" onchange="changeLanguage()">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+        </select>
+    
+      <li><li><a href="math-quiz.html">🧠 Math Quiz</a></li>
+      <li><a href="critial-quiz.html">CRITICAL-QUIZ</a></li>
+
+      <li><a href="history.html" data-i18n="history">History</a></li>
+    </ul>
+    
+  <li><a href="logi.html" onclick="logout()">🚪 Logout</a></li>
+
+  </div>
+
+  
+  <section id="home" class="container">
+    <h2>Welcome to <span data-i18n="brand">blackhackers</span></h2>
+    <p data-i18n="tagline">THE FUTURE WE NEED IS IN OUR HANDS</p>
+  </section>
+
+  <header class="container">
+    <img src="black hackers.jpg" alt="Black Hackers" />
+    <h1 data-i18n="headerTitle">THE blackhackers globally Innovation to the world</h1>
+    <p data-i18n="welcomeMessage">Welcome! here to the blackhackers website.</p>
+  </header>
+
+  <main class="container">
+    <section class="projects">
+
+      <div class="project-card">
+        <h2 data-i18n="simpleCalcTitle">SIMPLE CALC</h2>
+        <p data-i18n="simpleCalcDesc">CLICK Here to access simple calculating.</p>
+        <a href="SIMPLE.html" data-i18n="simpleCalcLink">click Here</a>
+      </div>
+
+      <div class="project-card">
+        <h2 data-i18n="scientificCalcTitle">SCIENTIFIC CALC</h2>
+        <p data-i18n="scientificCalcDesc">Click here to access scientific calculating .</p>
+        <a href="scientific.html" data-i18n="scientificCalcLink">Open here</a>
+      </div>
+
+    </section>
+  </main>
+
+
+
+  <footer class="container">
+     <div class="container" style="text-align: center; color: aquamarine;">
+    <a href="policy.html" style="color: aquamarine; text-decoration: none;">Privacy Policy</a> 
+    <br><br>
+    <a href="report.html" style="color: aquamarine; text-decoration: none;">Report a Problem</a>
+    <br><br>
+    <a href="rateus.html" style="color: aquamarine; text-decoration: none ;"> RATE  US </a>
+  </div>
+    <p>&copy; 2025 THE BLACK HACKERS website. All rights reserved.</p>
+      
+  </div>
+  </footer>
+<script>
+  // Redirect to login if not logged in
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "logi.html";
+  }
+
+  // Logout function
+  function logout() {
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("user");
+    localStorage.removeItem("instagram");
+    window.location.href = "logi.html";
+  }
+</script>
+
+  <script>
+    const translations = {
+      en: {
+        menu: "Menu",
+        aboutUs: "About Us",
+        contact: "Contact",
+        language: "Language:",
+        history: "History",
+        brand: "blackhackers",
+        tagline: "THE FUTURE WE NEED IS IN OUR HANDS",
+        headerTitle: "THE blackhackers globally Innovation to the world",
+        welcomeMessage: "Welcome! here to the blackhackers website.",
+        simpleCalcTitle: "SIMPLE CALC",
+        simpleCalcDesc: "CLICK Here to access simple calculating.",
+        simpleCalcLink: "click Here",
+        scientificCalcTitle: "SCIENTIFIC CALC",
+        scientificCalcDesc: "Click here to access scientific calculating .",
+        scientificCalcLink: "Open here",
+        historyTitle: "Calculation History"
+      },
+      fr: {
+        menu: "Menu",
+        aboutUs: "À propos",
+        contact: "Contact",
+        language: "Langue :",
+        history: "Historique",
+        brand: "blackhackers",
+        tagline: "LE FUTUR DONT NOUS AVONS BESOIN EST ENTRE NOS MAINS",
+        headerTitle: "Les blackhackers innovation globale dans le monde",
+        welcomeMessage: "Bienvenue sur le site des blackhackers.",
+        simpleCalcTitle: "CALC SIMPLE",
+        simpleCalcDesc: "CLIQUEZ ici pour accéder au calcul simple.",
+        simpleCalcLink: "cliquez ici",
+        scientificCalcTitle: "CALC SCIENTIFIQUE",
+        scientificCalcDesc: "Cliquez ici pour accéder au calcul scientifique.",
+        scientificCalcLink: "Ouvrir ici",
+        historyTitle: "Historique des calculs"
+      },
+      es: {
+        menu: "Menú",
+        aboutUs: "Sobre nosotros",
+        contact: "Contacto",
+        language: "Idioma:",
+        history: "Historial",
+        brand: "blackhackers",
+        tagline: "EL FUTURO QUE NECESITAMOS ESTÁ EN NUESTRAS MANOS",
+        headerTitle: "Los blackhackers innovación global al mundo",
+        welcomeMessage: "Bienvenido al sitio web de blackhackers.",
+        simpleCalcTitle: "CALC SIMPLE",
+        simpleCalcDesc: "Haga clic aquí para acceder al cálculo simple.",
+        simpleCalcLink: "haz clic aquí",
+        scientificCalcTitle: "CALC CIENTÍFICO",
+        scientificCalcDesc: "Haga clic aquí para acceder al cálculo científico.",
+        scientificCalcLink: "Abrir aquí",
+        historyTitle: "Historial de cálculos"
+      }
+    };
+
+    function changeLanguage() {
+      const lang = document.getElementById("language").value;
+      const elements = document.querySelectorAll("[data-i18n]");
+      elements.forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+  
+    function addToHistory(calculation) {
+      const historyList = document.getElementById("history-list");
+      const newItem = document.createElement("li");
+      newItem.textContent = calculation;
+      historyList.appendChild(newItem);
+    }
+
+    
+  </script>
+</body>
+</html>

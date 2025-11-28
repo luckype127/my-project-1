@@ -1,0 +1,105 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background-color: rgb(17, 18, 18);
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+header {
+  background-color:linear-gradient(45deg,#0a0a0a,#3a4452);
+  color:green;
+  padding: 40px 0;
+  text-align: center;
+  text-shadow:gold;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.projects {
+  display:-webkit-flex;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.project-card {
+  background:none;
+  padding: 20px;
+  border-spacing: 5px solid #0077cc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card h2 {
+  margin-bottom: 10px;
+}
+
+.project-card a {
+  display: inline-block;
+  margin-top: 10px; 
+  color: #0077cc;
+  text-decoration: greenyellow;
+  font-weight: bold,initial;
+}
+
+.project-card a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  background-color: #222;
+  color: #ccc;
+  text-align: center; 
+  padding: 20px ,0,32px;
+  margin-top: 40px;
+  box-shadow: #0077cc;
+  text-shadow: #222;
+}
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;        
+    background-position: center;   
+    background-repeat: no-repeat;  
+    color:green;                 
+    font-family: Arial, sans-serif;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+}
+.sidebar {
+   margin: 0;
+   padding: 0%;
+   box-shadow: 0ch;
+   text-align: start;
+   nav-up: auto;
+   color: chocolate;
+   display: flow-root;
+
+
+
+
+
+
+
+
+
+}

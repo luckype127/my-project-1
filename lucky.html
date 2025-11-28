@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b0b0b;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 35px;
+      border-radius: 14px;
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.4);
+      width: 330px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00ffe7;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #00ffe7;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00bfa5;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Enter your email" />
+    <input type="password" id="password" placeholder="Enter your password" />
+    <input type="text" id="instagram" placeholder="Enter your Instagram username" />
+    <button onclick="login()">Login</button>
+    <p class="message" id="message"></p>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const instagram = document.getElementById("instagram").value.trim();
+      const message = document.getElementById("message");
+
+      // Example credentials for testing
+      const validEmail = "test@example.com";
+      const validPassword = "12345";
+
+      if (!email || !password || !instagram) {
+        message.textContent = "⚠️ Please fill in all fields.";
+        message.style.color = "#ff5555";
+        return;
+      }
+
+      if (email === validEmail && password === validPassword) {
+        message.style.color = "#00ff90";
+        message.innerHTML = `✅ Login successful!<br>Welcome, ${email}<br>Instagram: <a href="https://instagram.com/${instagram}" target="_blank" style="color:#00ffe7;">@${instagram}</a>`;
+        // window.location.href = "dashboard.html"; // optional redirect
+      } else {
+        message.textContent = "❌ Invalid email or password.";
+        message.style.color = "#ff5555";
+      }
+    }
+  </script>
+</body>
+</html>

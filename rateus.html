@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rate Us — BlackHackers</title>
+  <style>
+    body {
+      background-color: #0b0b0b;
+      color: #9cff00;
+      font-family: Inter, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    h1 { color: #9cff00; text-shadow: 0 0 8px #9cff00; }
+    .stars { display: flex; gap: 8px; margin: 20px 0; font-size: 32px; cursor: pointer; }
+    .star { color: #555; transition: color .2s ease; }
+    .star.active { color: #9cff00; }
+    textarea {
+      width: 280px; height: 100px; border-radius: 10px; border: 1px solid #333;
+      background: #141414; color: #00e6d6; padding: 10px;
+    }
+    button {
+      margin-top: 12px;
+      background: linear-gradient(90deg, #9cff00, #b8ff7a);
+      border: none; padding: 10px 20px; border-radius: 8px;
+      cursor: pointer; font-weight: bold;
+    }
+    a { color: #00e6d6; display:block; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <h1>Rate Us</h1>
+  <div class="stars">
+    <span class="star">★</span><span class="star">★</span>
+    <span class="star">★</span><span class="star">★</span>
+    <span class="star">★</span>
+  </div>
+  <textarea id="feedback" placeholder="Share your feedback..."></textarea>
+  <button id="submitRate">Submit</button>
+  <a href="homepage.html">← Back to Home</a>
+
+  <script>
+    const stars = document.querySelectorAll('.star');
+    let rating = 0;
+    stars.forEach((s, i) => {
+      s.addEventListener('click', () => {
+        rating = i + 1;
+        stars.forEach((star, idx) => star.classList.toggle('active', idx < rating));
+      });
+    });
+    document.getElementById('submitRate').addEventListener('click', () => {
+      const fb = document.getElementById('feedback').value.trim();
+      if (!rating) return alert('Please select a rating.');
+      alert(`Thanks for rating ${rating}⭐!\nYour feedback: ${fb || 'No comment'}`);
+      localStorage.setItem('bh_feedback', JSON.stringify({ rating, fb }));
+      document.getElementById('feedback').value = '';
+      stars.forEach(s=>s.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>
